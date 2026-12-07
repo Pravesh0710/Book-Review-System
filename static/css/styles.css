@@ -1,0 +1,257 @@
+
+:root {
+    --primary: #243B6B;
+    --secondary: #4169A1;
+    --background: #F5F3EE;
+    --surface: #FFFFFF;
+    --accent: #D6A84F;
+    --text-primary: #202938;
+    --text-secondary: #778196;
+    --border: #E5E7EB;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* PAGE CONTAINER */
+
+.page-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: auto;
+    padding: 20px 5%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--primary);
+    padding: 18px 30px;
+    border-radius: 12px;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #E8EDF7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-links .add-book-btn {
+    background: var(--accent);
+    color: var(--primary);
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.nav-links .add-book-btn:hover {
+    background: #E8C477;
+    color: var(--primary);
+}
+
+/* FORM CONTAINER */
+
+.add-book-container {
+    width: 100%;
+    max-width: 580px;
+    margin: 55px auto;
+    background: var(--surface);
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 25px rgba(36, 59, 107, 0.08);
+}
+
+/* FORM HEADING */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-icon {
+    font-size: 38px;
+}
+
+.form-heading h1 {
+    color: var(--primary);
+    font-size: 28px;
+    margin: 15px 0 10px;
+}
+
+.form-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORM FIELDS */
+
+.add-book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: #C44747;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #DCE1EA;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: #FFFFFF;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(65, 105, 161, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #A0A7B4;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-book-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-book-btn:hover {
+    background: var(--secondary);
+}
+
+/* FLASH MESSAGE */
+
+.flash-message {
+    background: #E8F4EC;
+    color: #256B43;
+    padding: 13px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* BACK LINK */
+
+.cancel-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cancel-link:hover {
+    color: var(--primary);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 20px 0;
+    margin-top: auto;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .page-container {
+        padding: 12px;
+    }
+
+    .navbar {
+        padding: 16px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .add-book-container {
+        padding: 25px 20px;
+        margin: 35px auto;
+    }
+
+    .form-heading h1 {
+        font-size: 24px;
+    }
+}

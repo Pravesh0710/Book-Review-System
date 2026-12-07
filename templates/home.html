@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BookReview | Home</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <nav class="navbar">
+                <a href="/" class="logo">
+                <span class="logo-icon"></span>
+                <span>BookReview</span>
+            </a>
+
+    <div class="nav-links">
+        <a href="/" class="active">Home</a>
+        <a href="#books">Explore</a>
+        <a href="{{ url_for('add_book') }}" class="add-book-btn">
+            + Add Book
+        </a>
+        <a href="{{ url_for('top_books') }}">Top Rated</a>
+    </div>
+</nav>
+
+        <main class="home-content">
+
+            <section class="hero">
+                <h1>Discover Your Next Favourite Book.</h1>
+                <p>Explore books, discover authors and read reviews.</p>
+
+                <form action="{{ url_for('home') }}" method="GET"
+                      class="search-form">
+
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Search by title or author..."
+                        value="{{ search_query }}">
+
+                    <button type="submit">Search</button>
+                </form>
+            </section>
+
+            <section class="library-section" id="books">
+
+                <div class="section-heading">
+                    <h2>Our Book Collection</h2>
+                    <span>{{ books|length }} Books</span>
+                </div>
+
+                {% if books %}
+
+                <div class="book-grid">
+
+                    {% for book in books %}
+
+                    <a href="{{ url_for('book_details', book_id=book._id) }}"
+   class="book-card book-link">
+
+                        <span class="book-genre">
+                            {{ book.genre or "General" }}
+                        </span>
+
+                        <h3>{{ book.title }}</h3>
+
+                        <p class="author">
+                            By {{ book.author }}
+                        </p>
+
+                        <p class="year">
+                            Published: {{ book.year or "Unknown" }}
+                        </p>
+
+                        <div class="rating">
+                            {% if book.average_rating > 0 %}
+                                ★ {{ book.average_rating }}/5
+                            {% else %}
+                                Not rated yet
+                            {% endif %}
+                        </div>
+
+                    </a>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <h3>No books found</h3>
+                    <p>Try another search or add a new book.</p>
+                    <a href="{{ url_for('add_book') }}">Add a Book</a>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+        <footer>
+            © 2026 BookReview. Built with Flask & MongoDB.
+        </footer>
+
+    </div>
+
+</body>
+</html>

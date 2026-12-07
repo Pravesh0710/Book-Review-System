@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Top Rated Books | BookReview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span>BookReview.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{{ url_for('home') }}#books">Explore</a>
+            <a href="{{ url_for('top_books') }}">Top Rated</a>
+            <a href="{{ url_for('add_book') }}" class="add-book-btn">
+                + Add Book
+            </a>
+        </div>
+
+    </nav>
+
+    <main class="details-container">
+
+        <section class="details-card">
+
+            <span class="book-genre">Reader Favorites</span>
+
+            <h1>Top Rated Books</h1>
+
+            <p class="detail-author">
+                Discover the five highest-rated books in our collection.
+            </p>
+
+        </section>
+
+        {% if books %}
+
+            <div class="book-grid top-books-grid">
+
+                {% for book in books %}
+
+                    <a href="{{ url_for('book_details', book_id=book._id) }}"
+                       class="book-card book-link">
+
+                        <span class="book-genre">
+                            {{ book.genre or "General" }}
+                        </span>
+
+                        <h2>{{ book.title }}</h2>
+
+                        <p>By {{ book.author }}</p>
+
+                        <p>Published: {{ book.year or "Unknown" }}</p>
+
+                        <div class="average-rating">
+                            <span class="stars">★</span>
+                            <strong>
+                                {{ "%.1f"|format(book.average_rating) }}/5
+                            </strong>
+                        </div>
+
+                        <p class="review-count">
+                            {{ book.review_count }}
+                            {{ "review" if book.review_count == 1 else "reviews" }}
+                        </p>
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-reviews">
+                <h3>No rated books yet</h3>
+                <p>Add reviews to your books to see the top-rated collection.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        © 2026 BookReview. Built with Flask & MongoDB.
+    </footer>
+
+</div>
+
+</body>
+</html>

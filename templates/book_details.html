@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ book.title }} | BookReview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span>BookReview</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{{ url_for('home') }}#books">Explore</a>
+            <a href="{{ url_for('add_book') }}" class="add-book-btn">
+                + Add Book
+            </a>
+        </div>
+
+    </nav>
+
+    <main class="details-container">
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Collection
+        </a>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Book Information -->
+        <section class="details-card">
+
+            <span class="book-genre">
+                {{ book.genre or "General" }}
+            </span>
+
+            <h1>{{ book.title }}</h1>
+
+            <p class="detail-author">
+                By {{ book.author }}
+            </p>
+
+            <p class="detail-year">
+                Published: {{ book.year or "Unknown" }}
+            </p>
+
+            <div class="average-rating">
+
+                {% if average_rating > 0 %}
+
+                    <span class="stars">
+                        {% for i in range(1, 6) %}
+                            {% if i <= average_rating|round(0, 'floor') %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </span>
+
+                    <strong>{{ average_rating }}/5</strong>
+
+                {% else %}
+
+                    <span>Not rated yet</span>
+
+                {% endif %}
+
+                <span class="review-count">
+                    ({{ review_count }} reviews)
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Edit Book Button -->
+        
+<!-- Edit and Delete Book Buttons -->
+<div class="book-actions">
+
+    <a href="{{ url_for('edit_book', book_id=book._id) }}"
+       class="edit-book-btn">
+        ✏ Edit Book
+    </a>
+
+    <form action="{{ url_for('delete_book', book_id=book._id) }}"
+          method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this book? This action cannot be undone.');">
+
+        <button type="submit" class="delete-book-btn">
+            🗑 Delete Book
+        </button>
+
+    </form>
+
+</div>
+
+
+        <!-- Write a Review -->
+        <section class="review-form-section">
+
+            <h2>Write a Review</h2>
+
+            <form method="POST"
+                  action="{{ url_for('book_details', book_id=book._id) }}"
+                  class="review-form">
+
+                <label for="name">Your Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    maxlength="80"
+                    required
+                >
+
+                <label for="rating">Your Rating</label>
+
+                <select id="rating" name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Average</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+
+                <label for="comment">Your Review</label>
+
+                <textarea
+                    id="comment"
+                    name="comment"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Share your thoughts about this book..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-review-btn">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Existing Reviews -->
+        <section class="reviews-section">
+
+            <h2>Reader Reviews ({{ review_count }})</h2>
+
+            {% if reviews %}
+
+                {% for review in reviews %}
+
+                    <div class="review-card">
+
+                        <div class="review-header">
+
+                            <h3>{{ review.name }}</h3>
+
+                            <span class="review-stars">
+                                {% for i in range(1, 6) %}
+                                    {% if i <= review.rating %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+
+                        </div>
+
+                        <p class="review-comment">
+                            {{ review.comment }}
+                        </p>
+
+                        <span class="review-date">
+                            {{ review.date.strftime('%d %b %Y') if review.date else '' }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-reviews">
+                    <h3>No reviews yet</h3>
+                    <p>Be the first person to review this book!</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 BookReview. Built with Flask & MongoDB.
+    </footer>
+
+</div>
+
+</body>
+</html>
