@@ -1,8 +1,8 @@
-# 📚 Book Review System
+# Book Review System
 
 A web-based Book Review System built using **Python Flask and MongoDB** that allows users to manage books, explore book details, and share reviews with ratings. The application provides a simple, responsive interface for organizing books and managing reviews.
 
-## 🚀 Features
+## Features
 
 - **Add Books:** Add new books with title, author, description, and other details.
 - **View Books:** Browse the available books in the collection.
@@ -15,7 +15,7 @@ A web-based Book Review System built using **Python Flask and MongoDB** that all
 - **Data Validation:** Validate user inputs to maintain data consistency.
 - **Responsive UI:** Clean interface designed for different screen sizes.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -28,7 +28,7 @@ A web-based Book Review System built using **Python Flask and MongoDB** that all
 | JavaScript | Frontend interactions |
 | Jinja2 | Dynamic HTML rendering |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 BookReviewSystem/
